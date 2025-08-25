@@ -1,0 +1,219 @@
+{
+  "fundamental_concepts": {
+    "time_value_of_money": {
+      "definition": "The concept that money available today is worth more than the same amount in the future due to its potential earning capacity.",
+      "key_principles": [
+        "Present Value (PV): The current value of future cash flows",
+        "Future Value (FV): The value of an investment at a specific date in the future",
+        "Discount Rate: The rate used to discount future cash flows to present value",
+        "Compounding: Earning returns on both principal and accumulated interest"
+      ],
+      "formulas": {
+        "future_value": "FV = PV × (1 + r)^n",
+        "present_value": "PV = FV / (1 + r)^n",
+        "compound_interest": "A = P(1 + r/n)^(nt)"
+      },
+      "applications": [
+        "Investment valuation",
+        "Loan calculations",
+        "Retirement planning",
+        "Capital budgeting decisions"
+      ]
+    },
+    "risk_and_return": {
+      "definition": "The relationship between the potential return on an investment and the amount of risk undertaken.",
+      "risk_types": {
+        "systematic_risk": "Market risk that cannot be diversified away",
+        "unsystematic_risk": "Company or industry-specific risk that can be diversified",
+        "credit_risk": "Risk of default by a borrower",
+        "liquidity_risk": "Risk of not being able to sell an asset quickly",
+        "inflation_risk": "Risk that inflation will erode purchasing power"
+      },
+      "return_metrics": {
+        "nominal_return": "Total return without adjusting for inflation",
+        "real_return": "Return adjusted for inflation",
+        "risk_adjusted_return": "Return relative to the risk taken",
+        "sharpe_ratio": "(Return - Risk-free rate) / Standard deviation"
+      }
+    },
+    "diversification": {
+      "definition": "A risk management strategy that mixes a wide variety of investments within a portfolio.",
+      "benefits": [
+        "Reduces portfolio volatility",
+        "Minimizes unsystematic risk",
+        "Improves risk-adjusted returns",
+        "Provides exposure to multiple growth opportunities"
+      ],
+      "strategies": {
+        "asset_class_diversification": "Spreading investments across stocks, bonds, real estate, commodities",
+        "geographic_diversification": "Investing in different countries and regions",
+        "sector_diversification": "Investing across different industries",
+        "time_diversification": "Dollar-cost averaging over time"
+      }
+    }
+  },
+  "investment_vehicles": {
+    "stocks": {
+      "definition": "Equity securities representing ownership in a corporation",
+      "types": {
+        "common_stock": "Voting rights, variable dividends, higher risk/return",
+        "preferred_stock": "Fixed dividends, priority in liquidation, limited voting rights"
+      },
+      "valuation_methods": {
+        "fundamental_analysis": "P/E ratio, P/B ratio, DCF analysis",
+        "technical_analysis": "Chart patterns, moving averages, volume indicators"
+      },
+      "risks": ["Market volatility", "Company-specific risk", "Sector risk", "Liquidity risk"]
+    },
+    "bonds": {
+      "definition": "Fixed-income securities representing a loan to a borrower",
+      "types": {
+        "government_bonds": "Treasury bonds, municipal bonds, agency bonds",
+        "corporate_bonds": "Investment-grade, high-yield (junk) bonds",
+        "international_bonds": "Foreign government and corporate bonds"
+      },
+      "key_concepts": {
+        "yield": "Annual return on investment",
+        "duration": "Sensitivity to interest rate changes",
+        "credit_rating": "Assessment of creditworthiness",
+        "yield_curve": "Relationship between yields and maturities"
+      }
+    },
+    "mutual_funds": {
+      "definition": "Pooled investment vehicles managed by professionals",
+      "types": {
+        "equity_funds": "Focus on stocks",
+        "bond_funds": "Focus on fixed-income securities",
+        "balanced_funds": "Mix of stocks and bonds",
+        "index_funds": "Track specific market indices",
+        "sector_funds": "Focus on specific industries"
+      },
+      "fees": {
+        "expense_ratio": "Annual operating expenses",
+        "load_fees": "Sales charges (front-end or back-end)",
+        "12b-1_fees": "Marketing and distribution fees"
+      }
+    },
+    "etfs": {
+      "definition": "Exchange-traded funds that trade like stocks but track indices",
+      "advantages": [
+        "Lower expense ratios than mutual funds",
+        "Intraday trading capability",
+        "Tax efficiency",
+        "Transparency of holdings"
+      ],
+      "types": {
+        "index_etfs": "Track market indices",
+        "sector_etfs": "Focus on specific industries",
+        "commodity_etfs": "Track commodity prices",
+        "inverse_etfs": "Profit from declining markets",
+        "leveraged_etfs": "Amplify market movements"
+      }
+    }
+  },
+  "financial_planning": {
+    "retirement_planning": {
+      "accounts": {
+        "401k": {
+          "description": "Employer-sponsored retirement account",
+          "contribution_limits_2024": "$23,000 ($30,500 if 50+)",
+          "benefits": ["Tax-deferred growth", "Employer matching", "Automatic payroll deductions"]
+        },
+        "ira": {
+          "traditional": "Tax-deductible contributions, taxed on withdrawal",
+          "roth": "After-tax contributions, tax-free withdrawals in retirement",
+          "contribution_limits_2024": "$7,000 ($8,000 if 50+)"
+        },
+        "sep_ira": {
+          "description": "Simplified Employee Pension for self-employed",
+          "contribution_limits_2024": "Lesser of 25% of compensation or $69,000"
+        }
+      },
+      "strategies": {
+        "target_date_funds": "Automatically adjust allocation based on retirement date",
+        "three_fund_portfolio": "Simple diversification with US stocks, international stocks, bonds",
+        "bucket_strategy": "Separate buckets for short, medium, and long-term needs"
+      }
+    },
+    "tax_planning": {
+      "strategies": {
+        "tax_loss_harvesting": "Selling losing investments to offset gains",
+        "asset_location": "Placing tax-inefficient investments in tax-advantaged accounts",
+        "charitable_giving": "Donor-advised funds, qualified charitable distributions",
+        "tax_bracket_management": "Timing income and deductions to minimize taxes"
+      },
+      "deductions": {
+        "standard_deduction_2024": {
+          "single": "$14,600",
+          "married_filing_jointly": "$29,200",
+          "head_of_household": "$21,900"
+        },
+        "itemized_deductions": [
+          "Mortgage interest",
+          "State and local taxes (SALT) up to $10,000",
+          "Charitable contributions",
+          "Medical expenses exceeding 7.5% of AGI"
+        ]
+      }
+    },
+    "estate_planning": {
+      "documents": {
+        "will": "Directs distribution of assets after death",
+        "trust": "Manages assets during life and after death",
+        "power_of_attorney": "Authorizes someone to act on your behalf",
+        "healthcare_directive": "Specifies medical treatment preferences"
+      },
+      "strategies": {
+        "gifting": "Annual exclusion $18,000 per person (2024)",
+        "charitable_remainder_trust": "Provides income while supporting charity",
+        "generation_skipping_trust": "Transfers wealth to grandchildren",
+        "qualified_personal_residence_trust": "Removes home from estate"
+      }
+    }
+  },
+  "economic_indicators": {
+    "gdp": {
+      "definition": "Gross Domestic Product - total value of goods and services produced",
+      "components": ["Consumer spending", "Business investment", "Government spending", "Net exports"],
+      "significance": "Primary indicator of economic health and growth"
+    },
+    "inflation": {
+      "definition": "Rate at which prices for goods and services rise",
+      "measures": {
+        "cpi": "Consumer Price Index - basket of consumer goods",
+        "pce": "Personal Consumption Expenditures - Fed's preferred measure",
+        "core_inflation": "Excludes volatile food and energy prices"
+      },
+      "impact": "Affects purchasing power, interest rates, and investment returns"
+    },
+    "unemployment": {
+      "types": {
+        "u3": "Official unemployment rate",
+        "u6": "Includes underemployed and discouraged workers"
+      },
+      "significance": "Indicates labor market health and consumer spending potential"
+    },
+    "interest_rates": {
+      "federal_funds_rate": "Rate banks charge each other for overnight loans",
+      "prime_rate": "Rate banks offer to most creditworthy customers",
+      "yield_curve": "Relationship between short and long-term rates",
+      "impact": "Affects borrowing costs, savings rates, and asset valuations"
+    }
+  },
+  "behavioral_finance": {
+    "cognitive_biases": {
+      "confirmation_bias": "Seeking information that confirms existing beliefs",
+      "anchoring_bias": "Relying too heavily on first piece of information",
+      "loss_aversion": "Feeling losses more strongly than equivalent gains",
+      "herding_behavior": "Following the crowd in investment decisions",
+      "overconfidence": "Overestimating one's ability to predict markets"
+    },
+    "strategies_to_overcome": [
+      "Systematic investment plans",
+      "Diversification rules",
+      "Regular portfolio rebalancing",
+      "Long-term perspective",
+      "Professional advice"
+    ]
+  }
+}

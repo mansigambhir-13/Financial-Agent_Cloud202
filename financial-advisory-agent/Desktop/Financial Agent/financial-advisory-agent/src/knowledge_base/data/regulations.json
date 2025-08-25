@@ -1,0 +1,35 @@
+{
+  "us_regulations": {
+    "securities_acts": {
+      "securities_act_1933": {
+        "purpose": "Requires registration of securities offerings and prohibits fraud in securities sales",
+        "key_provisions": [
+          "Full disclosure of material information",
+          "Registration requirements for public offerings",
+          "Exemptions for private placements",
+          "Civil liability for false statements"
+        ]
+      },
+      "investment_advisers_act_1940": {
+        "purpose": "Regulates investment advisers",
+        "requirements": [
+          "Registration for advisers with >$100M AUM",
+          "Fiduciary duty to clients",
+          "Disclosure of conflicts of interest",
+          "Maintenance of books and records"
+        ]
+      }
+    },
+    "consumer_protection": {
+      "regulation_best_interest": {
+        "effective_date": "June 30, 2020",
+        "requirements": [
+          "Act in best interest of retail customers",
+          "Disclose material conflicts of interest",
+          "Exercise reasonable care in recommendations",
+          "Establish compliance policies"
+        ]
+      }
+    }
+  }
+}

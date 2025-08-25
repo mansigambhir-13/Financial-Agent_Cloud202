@@ -1,0 +1,16 @@
+﻿venv/
+env/
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.dll
+*.dylib
+.DS_Store
+.vscode/
+.idea/
+logs/
+*.log

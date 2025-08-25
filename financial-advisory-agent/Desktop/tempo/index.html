@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarSage AI - Production Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .streamlit-container {
+            background: white;
+            margin: 20px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header h3 {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+        
+        .status-bar {
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+        
+        .main-container {
+            display: flex;
+            min-height: 80vh;
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: #f8f9fa;
+            border-right: 1px solid #e9ecef;
+            padding: 1.5rem;
+        }
+        
+        .sidebar h3 {
+            color: #2E86AB;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #FF6B35;
+            padding-bottom: 0.5rem;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+        
+        .location-select, .analysis-mode {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .system-status {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .status-item .status {
+            font-weight: bold;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e9ecef;
+            margin-bottom: 2rem;
+        }
+        
+        .tab {
+            padding: 1rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1rem;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            border-bottom-color: #FF6B35;
+            color: #FF6B35;
+            font-weight: bold;
+        }
+        
+        .tab:hover {
+            background: rgba(255, 107, 53, 0.1);
+        }
+        
+        .dashboard-content {
+            display: none;
+        }
+        
+        .dashboard-content.active {
+            display: block;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .metric-card h4 {
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        .metric-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-card .delta {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .pipeline-architecture {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .pipeline-stage {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #e9ecef;
+            border-left: 4px solid #FF6B35;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .pipeline-stage h4 {
+            color: #2E86AB;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pipeline-stage p {
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pipeline-stage ul {
+            color: #555;
+            font-size: 0.9rem;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 107, 53, 0.3);
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 107, 53, 0.4);
+        }
+        
+        .analysis-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .demo-output {
+            background: #000;
+            color: #00ff00;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .result-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .result-card h4 {
+            color: #2E86AB;
+            margin-bottom: 1rem;
+        }
+        
+        .chart-placeholder {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            height: 200px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .success-box {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        
+        .agent-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .agent-card {
+            background: linear-gradient(135deg, #2196F3 0%, #21CBF3 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .floating-logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="streamlit-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="floating-logo">🏆 Qualcomm Hackathon 2025</div>
+            <h1>🌞 SolarSage AI</h1>
+            <h3>AI-Powered Solar Panel Cleaning Optimization</h3>
+            <p>Advanced AI Agents for Solar Panel Cleaning Optimization</p>
+        </div>
+        
+        <div class="status-bar">
+            ✅ Main SolarSage System: OPERATIONAL
+        </div>
+        
+        <div class="main-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="background: #FF6B35; color: white; padding: 1rem; border-radius: 10px; font-weight: bold;">
+                        SolarSage AI Agents
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>🛠️ System Controls</h3>
+                    
+                    <label>📍 Select Location</label>
+                    <select class="location-select">
+                        <option>Bengaluru, India</option>
+                        <option>Mumbai, India</option>
+                        <option>Delhi, India</option>
+                        <option>Chennai, India</option>
+                    </select>
+                    
+                    <label>🔬 Analysis Mode</label>
+                    <select class="analysis-mode">
+                        <option>🎮 Demo Mode</option>
+                        <option>📸 Image Upload</option>
+                        <option>🤖 CrewAI Agents</option>
+                        <option>⚡ Real-time Pipeline</option>
+                    </select>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>📊 System Components</h3>
+                    <div class="system-status">
+                        <div class="status-item">
+                            <span>✅ Core Pipeline</span>
+                            <span class="status">OPERATIONAL</span>
+                        </div>
+                        <div class="status-item">
+                            <span>✅ CrewAI Agents</span>
+                            <span class="status">Available</span>
+                        </div>
+                        <div class="status-item">
+                            <span>✅ NumPy Engine</span>
+                            <span class="status">Available</span>
+                        </div>
+                        <div class="status-item">
+                            <span>✅ Computer Vision</span>
+                            <span class="status">6-Algorithm Suite</span>
+                        </div>
+                        <div class="status-item">
+                            <span>✅ Economic Engine</span>
+                            <span class="status">ROI Optimization</span>
+                        </div>
+                        <div class="status-item">
+                            <span>✅ JSON Output</span>
+                            <span class="status">Production Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('dashboard')">🏠 Dashboard</button>
+                    <button class="tab" onclick="showTab('analysis')">🔍 AI Analysis</button>
+                    <button class="tab" onclick="showTab('crewai')">🤖 CrewAI Agents</button>
+                    <button class="tab" onclick="showTab('results')">📊 Results</button>
+                    <button class="tab" onclick="showTab('analytics')">📈 Analytics</button>
+                    <button class="tab" onclick="showTab('demo')">🚀 Live Demo</button>
+                </div>
+                
+                <!-- Dashboard Content -->
+                <div class="dashboard-content active" id="dashboard">
+                    <h2 style="color: #2E86AB; margin-bottom: 2rem; border-bottom: 2px solid #FF6B35; padding-bottom: 0.5rem;">🏠 SolarSage Production Dashboard</h2>
+                    
+                    <!-- Key Metrics -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <h4>🔍 AI Confidence</h4>
+                            <div class="value">89.2%</div>
+                            <div class="delta">+2.1% ↗</div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>⚡ Processing Speed</h4>
+                            <div class="value">2,671 img/hr</div>
+                            <div class="delta">+145 img/hr ↗</div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>💰 Average ROI</h4>
+                            <div class="value">127.3%</div>
+                            <div class="delta">+15.2% ↗</div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>🚿 Success Rate</h4>
+                            <div class="value">94.5%</div>
+                            <div class="delta">+1.8% ↗</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pipeline Architecture -->
+                    <h3 style="color: #2E86AB; margin-bottom: 1rem;">🔧 Production Pipeline Architecture</h3>
+                    <div class="pipeline-architecture">
+                        <div>
+                            <div class="pipeline-stage">
+                                <h4>🔍 Stage 1: AI Image Analysis</h4>
+                                <p>ProductionImageProcessor</p>
+                                <ul>
+                                    <li>6-algorithm computer vision suite</li>
+                                    <li>NPU-accelerated processing</li>
+                                    <li>Multi-spectral dust detection</li>
+                                    <li>Confidence scoring & risk assessment</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="pipeline-stage">
+                                <h4>🔮 Stage 2: Solar Forecasting</h4>
+                                <p>QuartzForecastProcessor</p>
+                                <ul>
+                                    <li>48-hour power generation forecast</li>
+                                    <li>Llama-enhanced economic analysis</li>
+                                    <li>Weather impact integration</li>
+                                    <li>Location-based optimization</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="pipeline-stage">
+                                <h4>🧠 Stage 3: Decision Engine</h4>
+                                <p>IntelligentDecisionEngine</p>
+                                <ul>
+                                    <li>Multi-factor decision optimization</li>
+                                    <li>Environmental risk assessment</li>
+                                    <li>Economic viability scoring</li>
+                                    <li>ROI-based recommendations</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="pipeline-stage">
+                                <h4>🚿 Stage 4: Execution Control</h4>
+                                <p>AutomatedExecutionController</p>
+                                <ul>
+                                    <li>Real-time operation control</li>
+                                    <li>Resource optimization</li>
+                                    <li>Performance monitoring</li>
+                                    <li>Maintenance scheduling</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <h3 style="color: #2E86AB; margin-bottom: 1rem;">🚀 Quick Actions</h3>
+                    <div class="quick-actions">
+                        <button class="action-btn pulse">🔍 Run Production Analysis</button>
+                        <button class="action-btn">📊 System Status Check</button>
+                        <button class="action-btn">🤖 CrewAI Demo</button>
+                    </div>
+                </div>
+                
+                <!-- AI Analysis Content -->
+                <div class="dashboard-content" id="analysis">
+                    <h2 style="color: #2E86AB; margin-bottom: 2rem; border-bottom: 2px solid #FF6B35; padding-bottom: 0.5rem;">🔍 AI-Powered Analysis Engine</h2>
+                    
+                    <div class="analysis-section">
+                        <h3>🎮 Demo Mode</h3>
+                        <p>Using simulated solar panel data from main system</p>
+                        
+                        <div style="display: flex; gap: 1rem; margin: 1rem 0;">
+                            <button class="action-btn">🚀 Run Bulletproof Demo</button>
+                            <button class="action-btn">🤖 Run CrewAI Demo</button>
+                        </div>
+                        
+                        <div class="demo-output">
+🚀 SOLARSAGE PRODUCTION PIPELINE DEMO
+============================================================
+🤖 Advanced AI + Computer Vision + Economic Optimization
+🔧 CrewAI Integration: ✅ ENABLED
+============================================================
+🔄 Executing production pipeline...
+🔍 Stage 1: AI Image Analysis
+✅ Image analysis completed: HIGH risk detected
+🔮 Stage 2: Solar Forecasting
+✅ Forecast completed: 4.7 kWh daily loss predicted
+🧠 Stage 3: Intelligent Decision Making
+✅ Decision completed: EXECUTE_IMMEDIATE with 87.3% confidence
+🚿 Stage 4: Automated Execution
+✅ Execution completed: EXECUTED status
+
+✅ PIPELINE EXECUTION COMPLETED!
+Pipeline ID: pipeline_20250115_103045_a1b2c3d4
+Total Processing Time: 1347.8ms
+Status: SUCCESS
+
+📊 KEY RESULTS:
+🔍 Dust Level: 72.3% (HIGH)
+⚡ Power Loss: 4.7 kWh/day (18.3%)
+🧠 Decision: EXECUTE_IMMEDIATE (87.3% confidence)
+🚿 Execution: EXECUTED
+💰 Cost: $24.50
+💎 Recovery: 4.2 kWh
+📈 ROI: 127.3%
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CrewAI Agents Content -->
+                <div class="dashboard-content" id="crewai">
+                    <h2 style="color: #2E86AB; margin-bottom: 2rem; border-bottom: 2px solid #FF6B35; padding-bottom: 0.5rem;">🤖 CrewAI Multi-Agent System</h2>
+                    
+                    <div class="success-box">
+                        <strong>✅ CrewAI agents available for enhanced analysis</strong>
+                    </div>
+                    
+                    <h3>👥 AI Agent Team</h3>
+                    <div class="agent-cards">
+                        <div class="agent-card">
+                            <h4>🔍 Senior Solar Panel Image Analyst</h4>
+                            <p><strong>Role:</strong> Computer Vision & NPU Processing</p>
+                            <p><strong>Status:</strong> ✅ Operational</p>
+                            <p><strong>Tools:</strong> ProductionImageProcessor, Multi-spectral Analysis</p>
+                        </div>
+                        
+                        <div class="agent-card">
+                            <h4>🔮 Llama-Enhanced Forecast Specialist</h4>
+                            <p><strong>Role:</strong> Solar Forecasting & Economic Modeling</p>
+                            <p><strong>Status:</strong> ✅ Operational</p>
+                            <p><strong>Tools:</strong> QuartzForecastProcessor, Weather Integration</p>
+                        </div>
+                        
+                        <div class="agent-card">
+                            <h4>🧠 AI-Powered Decision Expert</h4>
+                            <p><strong>Role:</strong> Multi-Factor Decision Making</p>
+                            <p><strong>Status:</strong> ✅ Operational</p>
+                            <p><strong>Tools:</strong> IntelligentDecisionEngine, ROI Optimization</p>
+                        </div>
+                        
+                        <div class="agent-card">
+                            <h4>🚿 Automated Execution Manager</h4>
+                            <p><strong>Role:</strong> Real-time Operation Control</p>
+                            <p><strong>Status:</strong> ✅ Operational</p>
+                            <p><strong>Tools:</strong> AutomatedExecutionController, Performance Monitoring</p>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin: 2rem 0;">
+                        <button class="action-btn pulse">🚀 Execute Agent Workflow</button>
+                    </div>
+                </div>
+                
+                <!-- Results Content -->
+                <div class="dashboard-content" id="results">
+                    <h2 style="color: #2E86AB; margin-bottom: 2rem; border-bottom: 2px solid #FF6B35; padding-bottom: 0.5rem;">📊 Analysis Results & Reports</h2>
+                    
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <h4>🔍 Dust Analysis</h4>
+                            <div style="font-size: 2rem; color: #FF6B35; margin: 1rem 0;">72.3%</div>
+                            <p>🔴 HIGH Risk</p>
+                            <p>Confidence: 89.2%</p>
+                        </div>
+                        
+                        <div class="result-card">
+                            <h4>⚡ Power Impact</h4>
+                            <div style="font-size: 2rem; color: #2E86AB; margin: 1rem 0;">4.7 kWh</div>
+                            <p>Daily Loss: 18.3%</p>
+                            <p>Location: Bengaluru, India</p>
+                        </div>
+                        
+                        <div class="result-card">
+                            <h4>🧠 AI Decision</h4>
+                            <div style="font-size: 2rem; color: #f12711; margin: 1rem 0;">🔴</div>
+                            <p>EXECUTE IMMEDIATE</p>
+                            <p>Confidence: 87.3%</p>
+                        </div>
+                        
+                        <div class="result-card">
+                            <h4>🚿 Execution</h4>
+                            <div style="font-size: 2rem; color: #56ab2f; margin: 1rem 0;">EXECUTED</div>
+                            <p>Cost: $24.50</p>
+                            <p>Recovery: 4.2 kWh</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-placeholder">
+                        📈 48-Hour Power Generation Forecast Chart
+                    </div>
+                    
+                    <div class="chart-placeholder">
+                        🎯 Multi-Factor Risk Assessment Radar
+                    </div>
+                </div>
+                
+                <!-- Analytics Content -->
+                <div class="dashboard-content" id="analytics">
+                    <h2 style="color: #2E86AB; margin-bottom: 2rem; border-bottom: 2px solid #FF6B35; padding-bottom: 0.5rem;">📈 System Analytics & Performance</h2>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <h3>⚡ System Performance Metrics</h3>
+                            <div style="background: white; padding: 1.5rem; border-radius: 10px; border: 1px solid #e9ecef;">
+                                <div style="margin-bottom: 1rem;">
+                                    <strong>Processing Speed:</strong> 2,671 img/hr<br>
+                                    <div style="background: #e9ecef; height: 10px; border-radius: 5px; margin-top: 5px;">
+                                        <div style="background: #FF6B35; height: 100%; width: 89%; border-radius: 5px;"></div>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-bottom: 1rem;">
+                                    <strong>Average Confidence:</strong> 89.2%<br>
+                                    <div style="background: #e9ecef; height: 10px; border-radius: 5px; margin-top: 5px;">
+                                        <div style="background: #2E86AB; height: 100%; width: 89%; border-radius: 5px;"></div>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-bottom: 1rem;">
+                                    <strong>Pipeline Uptime:</strong> 99.8%<br>
+                                    <div style="background: #e9ecef; height: 10px; border-radius: 5px; margin-top: 5px;">
+                                        <div style="background: #56ab2f; height: 100%; width: 99%; border-radius: 5px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3>🎯 Success Rate Distribution</h3>
+                            <div class="chart-placeholder">
+                                🥧 Operation Success Pie Chart<br>
+                                75% Successful | 15% Scheduled | 10% Monitoring
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-placeholder" style="margin-top: 2rem;">
+                        📊 30-Day Performance Trends - Dust Level, Processing Time, ROI
+                    </div>
+                </div>
+                
+                <!-- Live Demo Content -->
+                <div class="dashboard-content" id="demo">
+                    <h2 style="color: #2E86AB; margin-bottom: 2rem; border-bottom: 2px solid #FF6B35; padding-bottom: 0.5rem;">🚀 Live SolarSage Demo</h2>
+                    
+                    <div style="background: #f8f9fa; padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                        <h3>Welcome to the SolarSage AI Live Demo!</h3>
+                        <p>This demo showcases the complete production pipeline:</p>
+                        <ul style="margin: 1rem 0; padding-left: 2rem;">
+                            <li><strong>🔍 ProductionImageProcessor</strong> - 6-algorithm computer vision analysis</li>
+                            <li><strong>🔮 QuartzForecastProcessor</strong> - 48-hour solar forecasting with Llama AI</li>
+                            <li><strong>🧠 IntelligentDecisionEngine</strong> - Multi-factor optimization</li>
+                            <li><strong>🚿 AutomatedExecutionController</strong> - Real-time operation control</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <h3>Choose demo mode:</h3>
+                        <div style="display: flex; gap: 1rem; justify-content: center; margin: 2rem 0;">
+                            <button class="action-btn">🎮 Bulletproof Pipeline Demo</button>
+                            <button class="action-btn">🤖 CrewAI Multi-Agent Demo</button>
+                            <button class="action-btn">📊 Comprehensive Analysis</button>
+                        </div>
+                        
+                        <button class="action-btn pulse" style="font-size: 1.2rem; padding: 1.5rem 2rem;">▶️ Run Live Production Demo</button>
+                    </div>
+                    
+                    <div class="warning-box" style="margin-top: 2rem;">
+                        <strong>🎯 Expected Demo Output:</strong><br>
+                        Complete pipeline execution with real-time status updates, performance metrics, and comprehensive JSON outputs ready for production deployment.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all content
+            const contents = document.querySelectorAll('.dashboard-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+        
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate metric cards on load
+            const metricCards = document.querySelectorAll('.metric-card');
+            metricCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.5s ease';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 100);
+            });
+            
+            // Add click animations to action buttons
+            const actionBtns = document.querySelectorAll('.action-btn');
+            actionBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+            
+            // Simulate real-time updates
+            setInterval(() => {
+                const statusItems = document.querySelectorAll('.status');
+                statusItems.forEach(item => {
+                    if (Math.random() > 0.95) {
+                        item.style.color = '#28a745';
+                        setTimeout(() => {
+                            item.style.color = '';
+                        }, 500);
+                    }
+                });
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

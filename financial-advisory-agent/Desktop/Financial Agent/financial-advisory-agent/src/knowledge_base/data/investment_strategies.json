@@ -1,0 +1,13 @@
+{
+  "portfolio_strategies": {
+    "modern_portfolio_theory": {
+      "description": "Framework for constructing portfolios to maximize expected return for a given level of risk",
+      "key_concepts": ["Efficient frontier", "Risk-return tradeoff", "Correlation between assets"]
+    },
+    "strategic_asset_allocation": {
+      "conservative": {"stocks": 30, "bonds": 50, "cash": 20},
+      "moderate": {"stocks": 50, "bonds": 35, "cash": 15},
+      "aggressive": {"stocks": 80, "bonds": 15, "cash": 5}
+    }
+  }
+}
